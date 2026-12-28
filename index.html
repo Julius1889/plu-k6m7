@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLU-numre</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0050aa">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="ikon-180.png">
+<meta name="apple-mobile-web-app-title" content="PLU-numre">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;900&display=swap">
+<style>
+:root{color-scheme:light;--blaa:#0050aa;--gul:#fff000;--roed:#e3000f;--ink:#1f2328;--soft:#5a626b;--line:#d9dde2;--lys:#eff6fe}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+.w{max-width:1280px;margin:auto;padding-inline:20px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header{background:var(--blaa);color:#fff;padding:22px 0}header :focus-visible{outline-color:var(--gul)}
+header .w{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,40px);font-weight:900;line-height:1.05}#info{color:var(--gul);font-weight:700;margin-top:4px}
+.soeg{position:relative;flex:1 1 300px;max-width:560px}#q{width:100%;height:50px;border:1px solid var(--soft);border-radius:25px;background:#fff;color:var(--ink);padding:0 50px 0 20px}#q::placeholder{color:var(--soft)}.soeg svg{position:absolute;right:16px;top:14px;width:22px;height:22px;pointer-events:none}
+.felt{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:center;justify-content:space-between;padding-top:18px}.felt label{display:flex;gap:8px;align-items:center;min-height:44px}
+#kat{display:flex;flex-wrap:wrap;gap:8px}.pille{height:44px;padding:0 18px;border:1px solid var(--soft);border-radius:22px;background:#fff;white-space:nowrap}.pille:hover{border-color:var(--blaa);color:var(--blaa)}.pille[aria-pressed=true]{background:var(--blaa);border-color:var(--blaa);color:#fff;font-weight:700}
+select{height:44px;border:0;background:#fff;color:var(--blaa);font-weight:700}
+main{padding-block:8px 60px}#antal:empty{display:none}#antal{padding-top:20px}
+h2{font-size:28px;font-weight:900;margin:28px 0 14px}
+.net{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(50%,210px),1fr));overflow:hidden}
+.net li{display:flex;flex-direction:column;padding:16px;margin:0 0 -1px -1px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bil{display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:8px;background:var(--lys);cursor:zoom-in;overflow:hidden}.bil svg{height:78%}.bil img{width:100%;height:100%;object-fit:contain;background:#fff}.bil:hover{outline:2px solid var(--blaa)}
+.plu{font-size:40px;font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--roed);margin-top:12px;font-variant-numeric:tabular-nums}
+.navn{font-weight:700;font-size:17px;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.ny{align-self:flex-start;background:var(--gul);font-size:13px;font-weight:700;padding:1px 8px;margin-top:8px}
+dialog{border:0;border-radius:12px;padding:18px;width:min(94vw,460px);color:var(--ink);background:#fff;text-align:center}dialog::backdrop{background:#0b1a2ed9}
+#stort{background:var(--lys);border-radius:8px;display:grid;place-items:center;aspect-ratio:1;overflow:hidden}#stort svg{width:82%}#stort img{width:100%;height:100%;object-fit:contain;background:#fff}
+#dplu{font-size:72px;font-weight:900;line-height:1.1;color:var(--roed);margin-top:10px}#dnavn{font-size:20px;font-weight:700;margin-bottom:14px}
+@media(max-width:560px){.w{padding-inline:14px}.net{margin-inline:-14px}.net li{padding:12px}.pille{padding:0 14px}}
+</style></head><body>
+<header><div class="w"><div><h1>PLU-numre</h1><p id="info">Henter varer …</p></div>
+<div class="soeg"><input id="q" type="search" placeholder="Søg efter vare eller nummer" aria-label="Søg efter vare eller nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15zM16 16l5 5" fill="none" stroke="#5a626b" stroke-width="2" stroke-linecap="round"/></svg></div></div></header>
+<div class="w felt"><div id="kat" role="group" aria-label="Kategori"></div><label>Sortér efter: <select id="sort"><option value="plu">Nummer</option><option value="navn">Navn</option></select></label></div>
+<main class="w"><p id="antal" role="status"></p><div id="liste"></div></main>
+<dialog id="vindue" aria-labelledby="dnavn"><div id="stort"></div><p id="dplu"></p><p id="dnavn"></p><button id="luk" class="pille" autofocus>Luk</button></dialog>
+<script src="ikoner.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const gem=v=>{try{localStorage.setItem('plu-valg',JSON.stringify(v))}catch{}},hent=()=>{try{return JSON.parse(localStorage.getItem('plu-valg'))||{}}catch{return {}}};
+const FOERST='2026-12-28';let D,kat=hent().kat||'';$('sort').value=hent().sort==='navn'?'navn':'plu';
+const ny=v=>v.tilfoejet>FOERST&&Date.now()-new Date(v.tilfoejet)<14*864e5;
+const billede=v=>/^(https:\/\/|fotos\/)[^\s]+$/.test(v.foto)?`<img src="${e(v.foto)}" alt="" loading="lazy" data-ikon="${e(v.ikon)}">`:ikon(v.ikon);
+document.addEventListener('error',x=>{const i=x.target.dataset?.ikon;if(i)x.target.outerHTML=ikon(i)},true);
+const kort=v=>`<li><button class="bil" data-plu="${+v.plu}" aria-label="Vis ${e(v.navn)} større">${billede(v)}</button><span class="plu">${+v.plu}</span><span class="navn">${e(v.navn)}</span>${ny(v)?'<span class="ny">Ny</span>':''}</li>`;
+const tegn=()=>{
+ const q=$('q').value.trim().toLowerCase(),s=$('sort').value;gem({kat,sort:s});
+ const f=D.varer.filter(v=>!q||(/^\d+$/.test(q)?String(v.plu).startsWith(q):v.navn.toLowerCase().includes(q)));
+ $('kat').innerHTML=['',...D.kategorier].map(k=>`<button class="pille" data-kat="${e(k)}" aria-pressed="${k===kat}">${e(k||'Alle')} (${f.filter(v=>!k||v.kat===k).length})</button>`).join('');
+ const l=f.filter(v=>!kat||v.kat===kat).sort(s==='navn'?(a,b)=>a.navn.localeCompare(b.navn,'da'):(a,b)=>a.plu-b.plu);
+ $('antal').textContent=l.length?'':'Ingen varer passer. Prøv et andet ord, eller vælg Alle.';
+ $('liste').innerHTML=D.kategorier.map(k=>{const a=l.filter(v=>v.kat===k);return a.length?`<section><h2>${e(k)}</h2><ul class="net">${a.map(kort).join('')}</ul></section>`:''}).join('');
+};
+$('q').oninput=$('sort').onchange=()=>D&&tegn();
+$('kat').onclick=x=>{const b=x.target.closest('button');if(b){kat=b.dataset.kat;tegn();[...$('kat').children].find(c=>c.dataset.kat===kat)?.focus()}};
+const d=$('vindue');
+$('liste').onclick=x=>{const b=x.target.closest('.bil'),v=b&&D.varer.find(v=>v.plu===+b.dataset.plu);if(!v)return;$('stort').innerHTML=billede(v);$('dplu').textContent=v.plu;$('dnavn').textContent=v.navn;d.showModal()};
+$('luk').onclick=()=>d.close();d.onclick=x=>{if(x.target===d||x.target.closest('#stort'))d.close()};
+fetch('plu.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ D=j;if(kat&&!D.kategorier.includes(kat))kat='';const n=D.varer.filter(ny).length;
+ $('info').textContent=`${D.varer.length} varer${n?`, heraf ${n} nye`:''}. Opdateret ${new Date(D.opdateret+'T12:00').toLocaleDateString('da-DK',{day:'numeric',month:'long'})}.`;tegn();
+}).catch(()=>{$('info').textContent='Listen kunne ikke hentes. Genindlæs siden.'});
+}
+</script></body></html>
