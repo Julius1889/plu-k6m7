@@ -1,4 +1,4 @@
-# PLU-numre
+# PLU
 
 - `index.html`: siden
 - `plu.json`: alle varer, én pr. linje
