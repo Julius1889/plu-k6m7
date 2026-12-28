@@ -27,12 +27,12 @@ main{padding-block:8px 60px}#antal:empty{display:none}#antal{padding-top:20px}
 h2{font-size:28px;font-weight:900;margin:28px 0 14px}
 .net{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(50%,210px),1fr));overflow:hidden}
 .net li{display:flex;flex-direction:column;padding:16px;margin:0 0 -1px -1px;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bil{display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:8px;background:var(--lys);cursor:zoom-in;overflow:hidden}.bil svg{height:78%}.bil img{width:100%;height:100%;object-fit:contain;background:#fff}.bil:hover{outline:2px solid var(--blaa)}
+.bil{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;padding:0;border:0;border-radius:8px;background:var(--lys);cursor:zoom-in;overflow:hidden}.bil svg{height:78%}.bil img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.bil:hover{outline:2px solid var(--blaa)}
 .plu{font-size:40px;font-weight:900;line-height:1.1;letter-spacing:-.02em;color:var(--roed);margin-top:12px;font-variant-numeric:tabular-nums}
 .navn{font-weight:700;font-size:17px;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
 .ny{align-self:flex-start;background:var(--gul);font-size:13px;font-weight:700;padding:1px 8px;margin-top:8px}
 dialog{border:0;border-radius:12px;padding:18px;width:min(94vw,460px);color:var(--ink);background:#fff;text-align:center}dialog::backdrop{background:#0b1a2ed9}
-#stort{background:var(--lys);border-radius:8px;display:grid;place-items:center;aspect-ratio:1;overflow:hidden}#stort svg{width:82%}#stort img{width:100%;height:100%;object-fit:contain;background:#fff}
+#stort{position:relative;background:var(--lys);border-radius:8px;display:grid;place-items:center;aspect-ratio:1;overflow:hidden}#stort svg{width:82%}#stort img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 #dplu{font-size:72px;font-weight:900;line-height:1.1;color:var(--roed);margin-top:10px}#dnavn{font-size:20px;font-weight:700;margin-bottom:14px}
 @media(max-width:560px){.w{padding-inline:14px}.net{margin-inline:-14px}.net li{padding:12px}.pille{padding:0 14px}}
 </style></head><body>
