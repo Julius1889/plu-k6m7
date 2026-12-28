@@ -1,4 +1,4 @@
-{"opdateret":"2026-12-28","kategorier":["Brød","Frugt","Grønt","Andet"],"varer":[
+{"opdateret": "2026-12-28", "kategorier": ["Brød", "Frugt", "Grønt", "Andet"],"varer":[
 {"plu": 2, "navn": "Møllehjul", "kat": "Brød", "ikon": "stykke #b98a4a kerner", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 3, "navn": "Surdejsbrød/Bondebrød", "kat": "Brød", "ikon": "rundbrød #a8683a", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 4, "navn": "Focaccia, skinke/ost", "kat": "Brød", "ikon": "focaccia #e58a86", "foto": "", "tilfoejet": "2026-12-28"},
@@ -18,7 +18,7 @@
 {"plu": 24, "navn": "Sandwich Baguette", "kat": "Brød", "ikon": "baguette", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 25, "navn": "Valnøddebrød", "kat": "Brød", "ikon": "brød", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 26, "navn": "Ostebolle", "kat": "Brød", "ikon": "stykke #e8b040", "foto": "", "tilfoejet": "2026-12-28"},
-{"plu": 27, "navn": "Kanel snegl", "kat": "Brød", "ikon": "snegl #d99a4a #8a5530", "foto": "", "tilfoejet": "2026-12-28"},
+{"plu": 27, "navn": "Kanel snegl", "kat": "Brød", "ikon": "snegl #d99a4a #8a5530", "foto": "fotos/27.webp", "tilfoejet": "2026-12-28"},
 {"plu": 29, "navn": "Vaniljestang med cremefyld", "kat": "Brød", "ikon": "stang #d99a4a #f7e08a", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 30, "navn": "Donut m. vanilje", "kat": "Brød", "ikon": "donut #fff3c4", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 31, "navn": "Wienerpekan m. sirup", "kat": "Brød", "ikon": "snegl #b8743a #6b3a20", "foto": "", "tilfoejet": "2026-12-28"},
@@ -56,7 +56,7 @@
 {"plu": 98, "navn": "Spandauer", "kat": "Brød", "ikon": "spandauer #f7d36a", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 99, "navn": "Kardemommesnurre, håndlavet", "kat": "Brød", "ikon": "knude", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 100, "navn": "Bananer stk.", "kat": "Frugt", "ikon": "banan", "foto": "", "tilfoejet": "2026-12-28"},
-{"plu": 101, "navn": "Bananer Øko", "kat": "Frugt", "ikon": "banan øko", "foto": "", "tilfoejet": "2026-12-28"},
+{"plu": 101, "navn": "Bananer Øko", "kat": "Frugt", "ikon": "banan øko", "foto": "fotos/101.webp", "tilfoejet": "2026-12-28"},
 {"plu": 111, "navn": "Kaki", "kat": "Frugt", "ikon": "kaki", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 113, "navn": "Ananas", "kat": "Frugt", "ikon": "ananas", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 115, "navn": "Mango", "kat": "Frugt", "ikon": "mango", "foto": "", "tilfoejet": "2026-12-28"},
@@ -100,5 +100,5 @@
 {"plu": 258, "navn": "Glaskål", "kat": "Grønt", "ikon": "glaskål", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 275, "navn": "Baby vandmelon", "kat": "Frugt", "ikon": "vandmelon", "foto": "", "tilfoejet": "2026-12-28"},
 {"plu": 278, "navn": "Økologisk dansk grøn hokaido græskar", "kat": "Grønt", "ikon": "græskar #3f6a45", "foto": "", "tilfoejet": "2026-12-28"},
-{"plu": 606, "navn": "Candy King", "kat": "Andet", "ikon": "slik", "foto": "", "tilfoejet": "2026-12-28"}
+{"plu": 606, "navn": "Candy King", "kat": "Andet", "ikon": "slik", "foto": "fotos/606.webp", "tilfoejet": "2026-12-28"}
 ]}
